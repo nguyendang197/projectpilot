@@ -3,7 +3,8 @@ import { MOCK_PROJECTS } from "./data/MockProjects";
 function ProjectsPage() {
   return (
     <>
-      <h1>Projects</h1>;<pre>{JSON.stringify(MOCK_PROJECTS, null, " ")}</pre>
+      <h1>Projects</h1>
+      <pre>{JSON.stringify(MOCK_PROJECTS, null, " ")}</pre>
     </>
   );
 }
