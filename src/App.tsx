@@ -5,7 +5,7 @@ import ProjectsPage from "./projects/ProjectsPage";
 function App() {
   return (
     <>
-      <GreeterPage first="Nguyen" />
+      <GreeterPage first="Nguyen" last="Dang" />
       <ProjectsPage />
     </>
   )
