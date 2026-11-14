@@ -1,6 +1,6 @@
 import { MOCK_PROJECTS } from "./data/MockProjects";
 
-function ProjectsPage() {
+const ProjectsPage = () => {
   return (
     <>
       <h1>Projects</h1>
