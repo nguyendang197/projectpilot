@@ -1,2 +1,20 @@
 @import "./activities/ActivitiesPage.scss";
 @import "./forms/FormsPage.scss";
+
+.navbar {
+  .navbar-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+
+    .nav-button {
+      padding: 30px 25px;
+
+      .active {
+        font-weight: bold;
+        color: lightcoral;
+      }
+    }
+  }
+}
