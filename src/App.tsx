@@ -1,10 +1,11 @@
 import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
-import ActivitiesPage from "./activities/ActivitiesPage";
 import "./App.css";
-import FormsPage from "./forms/FormsPage";
-import GreeterPage from "./greeter/GreeterPage";
-import ProjectsPage from "./projects/ProjectsPage";
-import NotFoundPage from "./not-found/NotFoundPage";
+import ActivitiesPage from "./pages/activities/ActivitiesPage";
+import FormsPage from "./pages/forms/FormsPage";
+import GreeterPage from "./pages/greeter/GreeterPage";
+import ProjectsPage from "./pages/projects/ProjectsPage";
+import ReduxDemoPage from "./pages/redux-demo/ReduxDemoPage";
+import NotFoundPage from "./pages/not-found/NotFoundPage";
 
 function App() {
   return (
@@ -43,6 +44,14 @@ function App() {
               Forms
             </NavLink>
           </div>
+          <div className="nav-button">
+            <NavLink
+              to="/redux-demo"
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              Redux Demo
+            </NavLink>
+          </div>
         </div>
       </div>
 
@@ -55,6 +64,7 @@ function App() {
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/activities" element={<ActivitiesPage />} />
           <Route path="/forms" element={<FormsPage />} />
+          <Route path="/redux-demo" element={<ReduxDemoPage />} />
           <Route path="/*" element={<NotFoundPage />} />
         </Routes>
       </div>

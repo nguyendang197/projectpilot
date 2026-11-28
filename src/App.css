@@ -1,5 +1,5 @@
-@import "./activities/ActivitiesPage.scss";
-@import "./forms/FormsPage.scss";
+@import "./pages/activities/ActivitiesPage.scss";
+@import "./pages/forms/FormsPage.scss";
 
 .navbar {
   .navbar-links {
