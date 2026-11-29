@@ -8,6 +8,7 @@ import ReduxDemoPage from "./pages/redux-demo/ReduxDemoPage";
 import NotFoundPage from "./pages/not-found/NotFoundPage";
 import { useContext, useState } from "react";
 import { ThemeContext } from "./contexts/ThemeContext";
+import ApiDemoPage from "./pages/api-demo/ApiDemoPage";
 
 function App() {
   const themes = useContext(ThemeContext);
@@ -69,6 +70,14 @@ function App() {
                 Redux Demo
               </NavLink>
             </div>
+            <div className="nav-button">
+              <NavLink
+                to="/api-demo"
+                className={({ isActive }) => (isActive ? "active" : "")}
+              >
+                API Demo
+              </NavLink>
+            </div>
           </div>
         </div>
         <div className="theme-button">
@@ -85,6 +94,7 @@ function App() {
             <Route path="/activities" element={<ActivitiesPage />} />
             <Route path="/forms" element={<FormsPage />} />
             <Route path="/redux-demo" element={<ReduxDemoPage />} />
+            <Route path="/api-demo" element={<ApiDemoPage />} />
             <Route path="/*" element={<NotFoundPage />} />
           </Routes>
         </div>
