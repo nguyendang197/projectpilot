@@ -10,36 +10,60 @@ const FormsPage = () => {
   const [birthyearError, setBirthyearError] = useState<boolean>(false);
 
   const validateForms = () => {
-    if(nameTouched && !person?.name) {
+    if (nameTouched && !person?.name) {
       setNameError(true);
     }
 
     if (birthyearTouched && !person?.birthYear) {
       setBirthyearError(true);
     }
-  }
+  };
+
+  const handleNameBlur = ($event: any) => {
+    setNameTouched(true);
+
+    if (!$event.target.value) {
+      setNameError(true);
+    }
+  };
 
   const handleNameChange = ($event: any) => {
-    const newPerson: Person = {
-      ...person,
-      name: $event.target.value,
-    };
+    if ($event.target.value) {
+      setNameError(false);
 
-    setPerson(newPerson);
+      const newPerson: Person = {
+        ...person,
+        name: $event.target.value,
+      };
+      setPerson(newPerson);
+    } else {
+      setNameError(true);
+    }
+  };
+
+  const handleBirthyearBlur = ($event: any) => {
+    setBirthyearTouched(true);
+
+    if (!$event.target.value) {
+      setBirthyearError(true);
+    }
   };
 
   const handleBirthyearChange = ($event: any) => {
-    const newPerson: Person = {
-      ...person,
-      birthYear: Number($event.target.value),
-    };
+    if ($event.target.value) {
+      setBirthyearError(false);
 
-    setPerson(newPerson);
+      const newPerson: Person = {
+        ...person,
+        birthYear: Number($event.target.value),
+      };
+      setPerson(newPerson);
+    } else {
+      setBirthyearError(true);
+    }
   };
 
-  const handleSubmission = ($event: any) => {
-
-  }
+  const handleSubmission = ($event: any) => {};
 
   useEffect(() => {
     validateForms();
@@ -51,14 +75,26 @@ const FormsPage = () => {
       <div className="form-layout">
         <div className="form-row">
           <label>Name: </label>
-          <input type="text" onBlur={() => setNameTouched(true)} onChange={handleNameChange} />
+          <input
+            type="text"
+            onBlur={handleNameBlur}
+            onChange={handleNameChange}
+          />
         </div>
-        <div className="form-error">{nameError && "Please enter a valid name"}</div>
+        <div className="form-error">
+          {nameError && "Please enter a valid name"}
+        </div>
         <div className="form-row">
           <label>Birthyear: </label>
-          <input type="number" onBlur={() => setBirthyearTouched(true)} onChange={handleBirthyearChange} />
+          <input
+            type="number"
+            onBlur={handleBirthyearBlur}
+            onChange={handleBirthyearChange}
+          />
         </div>
-        <div className="form-error">{nameError && "Please enter a valid birthyear"}</div>
+        <div className="form-error">
+          {birthyearError && "Please enter a valid birthyear"}
+        </div>
         <div className="form-row">
           <button onClick={handleSubmission}>Submit</button>
         </div>

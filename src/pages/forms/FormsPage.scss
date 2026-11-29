@@ -9,10 +9,14 @@
     label {
       min-width: 80px;
     }
+
+    input {
+      width: 300px;
+    }
   }
 
   .form-error {
-      font-size: 0.8em;
-      color: red;
-    }
+    font-size: 0.8em;
+    color: red;
+  }
 }
