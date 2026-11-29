@@ -6,67 +6,88 @@ import GreeterPage from "./pages/greeter/GreeterPage";
 import ProjectsPage from "./pages/projects/ProjectsPage";
 import ReduxDemoPage from "./pages/redux-demo/ReduxDemoPage";
 import NotFoundPage from "./pages/not-found/NotFoundPage";
+import { useContext, useState } from "react";
+import { ThemeContext } from "./contexts/ThemeContext";
 
 function App() {
+  const themes = useContext(ThemeContext);
+  const [theme, setTheme] = useState("light");
+
+  const changeTheme = () => {
+    if (theme === "light") setTheme("dark");
+    if (theme === "dark" || !theme) setTheme("light");
+  };
+
   return (
     <BrowserRouter>
-      <div className="navbar">
-        <div className="navbar-links">
-          <div className="nav-button">
-            <NavLink
-              to="/"
-              className={({ isActive }) => (isActive ? "active" : "")}
-            >
-              Home
-            </NavLink>
-          </div>
-          <div className="nav-button">
-            <NavLink
-              to="/projects"
-              className={({ isActive }) => (isActive ? "active" : "")}
-            >
-              Projects
-            </NavLink>
-          </div>
-          <div className="nav-button">
-            <NavLink
-              to="/activities"
-              className={({ isActive }) => (isActive ? "active" : "")}
-            >
-              Activities
-            </NavLink>
-          </div>
-          <div className="nav-button">
-            <NavLink
-              to="/forms"
-              className={({ isActive }) => (isActive ? "active" : "")}
-            >
-              Forms
-            </NavLink>
-          </div>
-          <div className="nav-button">
-            <NavLink
-              to="/redux-demo"
-              className={({ isActive }) => (isActive ? "active" : "")}
-            >
-              Redux Demo
-            </NavLink>
+      <div
+        id="app"
+        style={{
+          backgroundColor: themes[theme].background,
+          color: themes[theme].foreground,
+        }}
+      >
+        <div className="navbar">
+          <div className="navbar-links">
+            <div className="nav-button">
+              <NavLink
+                to="/"
+                className={({ isActive }) => (isActive ? "active" : "")}
+              >
+                Home
+              </NavLink>
+            </div>
+            <div className="nav-button">
+              <NavLink
+                to="/projects"
+                className={({ isActive }) => (isActive ? "active" : "")}
+              >
+                Projects
+              </NavLink>
+            </div>
+            <div className="nav-button">
+              <NavLink
+                to="/activities"
+                className={({ isActive }) => (isActive ? "active" : "")}
+              >
+                Activities
+              </NavLink>
+            </div>
+            <div className="nav-button">
+              <NavLink
+                to="/forms"
+                className={({ isActive }) => (isActive ? "active" : "")}
+              >
+                Forms
+              </NavLink>
+            </div>
+            <div className="nav-button">
+              <NavLink
+                to="/redux-demo"
+                className={({ isActive }) => (isActive ? "active" : "")}
+              >
+                Redux Demo
+              </NavLink>
+            </div>
           </div>
         </div>
-      </div>
+        <div className="theme-button">
+          <button onClick={changeTheme}>Change theme</button>
+        </div>
 
-      <div className="container">
-        <Routes>
-          <Route
-            path="/"
-            element={<GreeterPage first="Nguyen" last="Dang" />}
-          />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/activities" element={<ActivitiesPage />} />
-          <Route path="/forms" element={<FormsPage />} />
-          <Route path="/redux-demo" element={<ReduxDemoPage />} />
-          <Route path="/*" element={<NotFoundPage />} />
-        </Routes>
+        <div className="container">
+          <Routes>
+            <Route
+              path="/"
+              element={<GreeterPage first="Nguyen" last="Dang" />}
+            />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/activities" element={<ActivitiesPage />} />
+            <Route path="/forms" element={<FormsPage />} />
+            <Route path="/redux-demo" element={<ReduxDemoPage />} />
+            <Route path="/*" element={<NotFoundPage />} />
+          </Routes>
+        </div>
       </div>
     </BrowserRouter>
   );

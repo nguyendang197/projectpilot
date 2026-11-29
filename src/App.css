@@ -1,19 +1,24 @@
 @import "./pages/activities/ActivitiesPage.scss";
 @import "./pages/forms/FormsPage.scss";
+@import "./pages/redux-demo/ReduxDemoPage.scss";
 
-.navbar {
-  .navbar-links {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 20px;
+#app {
+  height: 100vh;
 
-    .nav-button {
-      padding: 30px 25px;
+  .navbar {
+    .navbar-links {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
 
-      .active {
-        font-weight: bold;
-        color: lightcoral;
+      .nav-button {
+        padding: 30px 25px;
+
+        .active {
+          font-weight: bold;
+          color: lightcoral;
+        }
       }
     }
   }
