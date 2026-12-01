@@ -13,6 +13,8 @@ const SharedInfoContext = createContext<SharedInfo>({
 });
 
 // Custom hook
+// Currently not working due to having a problem
+// Why is () => {} different from {}?
 const useSharedInfo = () => {
   return useContext<SharedInfo>(SharedInfoContext);
 };
