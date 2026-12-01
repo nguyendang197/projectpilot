@@ -33,7 +33,7 @@ const ReducerDemoPage = () => {
       description: "This is a watch",
       price: 100,
       discount: 5,
-    }
+    },
   ]);
   const [state, dispatch] = useReducer(cartReducer, initialState);
 
@@ -55,12 +55,14 @@ const ReducerDemoPage = () => {
       <div className="cart">{state.length}</div>
       <div className="item-list">
         {items.map((item: ShoppingItem) => {
+          const { id, name, description, price, discount } = item;
+
           return (
-            <div>
-              <h3>{item.name}</h3>
-              <textarea value={item.description}></textarea>
-              <h4>${item.price}</h4>
-              <span>{item.discount}%</span>
+            <div key={id}>
+              <h3>{name}</h3>
+              <textarea value={description} onChange={() => {}}></textarea>
+              <h4>${price}</h4>
+              <span>{discount}%</span>
               <div className="actions">
                 <button onClick={addToCart}>Add to Cart</button>
               </div>
