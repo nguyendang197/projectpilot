@@ -10,6 +10,7 @@ import ReduxDemoPage from "./pages/redux-demo/ReduxDemoPage";
 import NotFoundPage from "./pages/not-found/NotFoundPage";
 import ApiDemoPage from "./pages/api-demo/ApiDemoPage";
 import ContextDemoPage from "./pages/context-demo/ContextDemoPage";
+import ReducerDemoPage from "./pages/reducer-demo/ReducerDemoPage";
 
 function App() {
   const themes = useContext(ThemeContext);
@@ -73,6 +74,14 @@ function App() {
             </div>
             <div className="nav-button">
               <NavLink
+                to="/reducer-demo"
+                className={({ isActive }) => (isActive ? "active" : "")}
+              >
+                Reducer Demo
+              </NavLink>
+            </div>
+            <div className="nav-button">
+              <NavLink
                 to="/context-demo"
                 className={({ isActive }) => (isActive ? "active" : "")}
               >
@@ -103,6 +112,7 @@ function App() {
             <Route path="/activities" element={<ActivitiesPage />} />
             <Route path="/forms" element={<FormsPage />} />
             <Route path="/redux-demo" element={<ReduxDemoPage />} />
+            <Route path="/reducer-demo" element={<ReducerDemoPage />} />
             <Route path="/context-demo" element={<ContextDemoPage />} />
             <Route path="/api-demo" element={<ApiDemoPage />} />
             <Route path="/*" element={<NotFoundPage />} />
