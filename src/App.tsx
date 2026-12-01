@@ -1,14 +1,15 @@
-import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
 import "./App.css";
+import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
+import { useContext, useState } from "react";
+import { ThemeContext } from "./contexts/ThemeContext";
 import ActivitiesPage from "./pages/activities/ActivitiesPage";
 import FormsPage from "./pages/forms/FormsPage";
 import GreeterPage from "./pages/greeter/GreeterPage";
 import ProjectsPage from "./pages/projects/ProjectsPage";
 import ReduxDemoPage from "./pages/redux-demo/ReduxDemoPage";
 import NotFoundPage from "./pages/not-found/NotFoundPage";
-import { useContext, useState } from "react";
-import { ThemeContext } from "./contexts/ThemeContext";
 import ApiDemoPage from "./pages/api-demo/ApiDemoPage";
+import ContextDemoPage from "./pages/context-demo/ContextDemoPage";
 
 function App() {
   const themes = useContext(ThemeContext);
@@ -72,6 +73,14 @@ function App() {
             </div>
             <div className="nav-button">
               <NavLink
+                to="/context-demo"
+                className={({ isActive }) => (isActive ? "active" : "")}
+              >
+                Context Demo
+              </NavLink>
+            </div>
+            <div className="nav-button">
+              <NavLink
                 to="/api-demo"
                 className={({ isActive }) => (isActive ? "active" : "")}
               >
@@ -94,6 +103,7 @@ function App() {
             <Route path="/activities" element={<ActivitiesPage />} />
             <Route path="/forms" element={<FormsPage />} />
             <Route path="/redux-demo" element={<ReduxDemoPage />} />
+            <Route path="/context-demo" element={<ContextDemoPage />} />
             <Route path="/api-demo" element={<ApiDemoPage />} />
             <Route path="/*" element={<NotFoundPage />} />
           </Routes>
