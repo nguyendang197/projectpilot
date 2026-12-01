@@ -2,6 +2,7 @@
 @import "./pages/forms/FormsPage.scss";
 @import "./pages/redux-demo/ReduxDemoPage.scss";
 @import "./pages/context-demo/ContextDemoPage.scss";
+@import "./pages/context-reducer-demo/ContextReducerDemoPage.scss";
 
 #app {
   height: 100vh;

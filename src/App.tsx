@@ -11,6 +11,7 @@ import NotFoundPage from "./pages/not-found/NotFoundPage";
 import ApiDemoPage from "./pages/api-demo/ApiDemoPage";
 import ContextDemoPage from "./pages/context-demo/ContextDemoPage";
 import ReducerDemoPage from "./pages/reducer-demo/ReducerDemoPage";
+import ContextReducerDemoPage from "./pages/context-reducer-demo/ContextReducerDemoPage";
 
 function App() {
   const themes = useContext(ThemeContext);
@@ -74,6 +75,14 @@ function App() {
             </div>
             <div className="nav-button">
               <NavLink
+                to="/context-demo"
+                className={({ isActive }) => (isActive ? "active" : "")}
+              >
+                Context Demo
+              </NavLink>
+            </div>
+            <div className="nav-button">
+              <NavLink
                 to="/reducer-demo"
                 className={({ isActive }) => (isActive ? "active" : "")}
               >
@@ -82,10 +91,10 @@ function App() {
             </div>
             <div className="nav-button">
               <NavLink
-                to="/context-demo"
+                to="/context-reducer-demo"
                 className={({ isActive }) => (isActive ? "active" : "")}
               >
-                Context Demo
+                Context + Reducer Demo
               </NavLink>
             </div>
             <div className="nav-button">
@@ -112,8 +121,12 @@ function App() {
             <Route path="/activities" element={<ActivitiesPage />} />
             <Route path="/forms" element={<FormsPage />} />
             <Route path="/redux-demo" element={<ReduxDemoPage />} />
-            <Route path="/reducer-demo" element={<ReducerDemoPage />} />
             <Route path="/context-demo" element={<ContextDemoPage />} />
+            <Route path="/reducer-demo" element={<ReducerDemoPage />} />
+            <Route
+              path="/context-reducer-demo"
+              element={<ContextReducerDemoPage />}
+            />
             <Route path="/api-demo" element={<ApiDemoPage />} />
             <Route path="/*" element={<NotFoundPage />} />
           </Routes>
