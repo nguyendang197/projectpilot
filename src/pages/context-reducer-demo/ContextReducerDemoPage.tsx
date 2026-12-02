@@ -30,7 +30,7 @@ const ContextReducerDemoPage = () => {
   };
 
   const addToCart = (item: Item) => {
-    dispatch({ type: ADD_ITEM_TO_CART, payload: item });
+    dispatch({ type: ADD_ITEM_TO_CART, payload: { ...item } });
   };
 
   const getCartAmount = () => {

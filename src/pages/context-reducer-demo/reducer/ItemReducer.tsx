@@ -6,13 +6,23 @@ const itemReducer = (state: ItemState, action: any) => {
     default:
       return state;
     case ADD_ITEM_TO_LIST: {
-      const newList: Item[] = [...state.list];
+      console.log(1);
+      const newList: Item[] = [];
+      for (const item of state.list) {
+        const newItem = { ...item };
+        newList.push(newItem);
+      }
+
       newList.push(action.payload);
 
       return { ...state, list: newList };
     }
     case ADD_ITEM_TO_CART: {
-      const newCart: CartItem[] = [...state.cart];
+      const newCart: CartItem[] = [];
+      for (const cartItem of state.cart) {
+        const newCartItem = { ...cartItem };
+        newCart.push(newCartItem);
+      }
 
       if (newCart.length > 0) {
         const index = newCart.findIndex(
