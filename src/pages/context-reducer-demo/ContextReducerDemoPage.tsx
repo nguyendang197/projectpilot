@@ -3,7 +3,7 @@ import { itemContext } from "./context/ItemContext";
 import { itemReducer } from "./reducer/ItemReducer";
 import type { Item } from "./models/Item";
 import { v4 as uuidv4 } from "uuid";
-import { ADD_ITEM_TO_LIST } from "./constants/actions";
+import { ADD_ITEM_TO_CART, ADD_ITEM_TO_LIST } from "./constants/actions";
 
 /**
  * Allowing users to input new items into the item list above
@@ -29,19 +29,52 @@ const ContextReducerDemoPage = () => {
     dispatch({ type: ADD_ITEM_TO_LIST, payload: item });
   };
 
+  const addToCart = (item: Item) => {
+    dispatch({ type: ADD_ITEM_TO_CART, payload: item });
+  };
+
   return (
     <>
       <h1>Context + Reducer Demo</h1>
+
+      <h2>Cart</h2>
+      <pre>Amount: {state.itemCart.length}</pre>
+      <div className="item-cart-container">
+        {state.itemCart.map((item: Item) => {
+          const { id, name, description, price, discount } = item;
+
+          return (
+            <div key={id} className="item">
+              <div className="info">
+                <div className="name">{name}</div>
+                <div>{description}</div>
+                <div className="price">${price}</div>
+                <div className="discount">{discount}%</div>
+              </div>
+              <div className="actions">
+                <button onClick={() => addToCart(item)}>Add to Cart</button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <h2>Items</h2>
       <div className="item-list-container">
         {state.itemList.map((item: Item) => {
           const { id, name, description, price, discount } = item;
 
           return (
-            <div key={id}>
-              <div>{name}</div>
-              <div>{description}</div>
-              <div>{price}</div>
-              <div>{discount}</div>
+            <div key={id} className="item">
+              <div className="info">
+                <div className="name">{name}</div>
+                <div>{description}</div>
+                <div className="price">${price}</div>
+                <div className="discount">{discount}%</div>
+              </div>
+              <div className="actions">
+                <button onClick={() => addToCart(item)}>Add to Cart</button>
+              </div>
             </div>
           );
         })}
