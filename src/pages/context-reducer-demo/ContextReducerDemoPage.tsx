@@ -1,7 +1,7 @@
 import { useContext, useReducer } from "react";
 import { itemContext } from "./context/ItemContext";
 import { itemReducer } from "./reducer/ItemReducer";
-import type { Item } from "./models/Item";
+import type { CartItem, Item } from "./models/Item";
 import { v4 as uuidv4 } from "uuid";
 import { ADD_ITEM_TO_CART, ADD_ITEM_TO_LIST } from "./constants/actions";
 
@@ -33,15 +33,25 @@ const ContextReducerDemoPage = () => {
     dispatch({ type: ADD_ITEM_TO_CART, payload: item });
   };
 
+  const getCartAmount = () => {
+    let amount = 0;
+
+    for (const cartItem of state.cart) {
+      amount += cartItem.amount;
+    }
+
+    return amount;
+  };
+
   return (
     <>
       <h1>Context + Reducer Demo</h1>
 
       <h2>Cart</h2>
-      <pre>Amount: {state.itemCart.length}</pre>
+      <pre>Amount: {getCartAmount().toString()}</pre>
       <div className="item-cart-container">
-        {state.itemCart.map((item: Item) => {
-          const { id, name, description, price, discount } = item;
+        {state.cart.map((cartItem: CartItem) => {
+          const { id, name, description, price, discount, amount } = cartItem;
 
           return (
             <div key={id} className="item">
@@ -50,9 +60,7 @@ const ContextReducerDemoPage = () => {
                 <div>{description}</div>
                 <div className="price">${price}</div>
                 <div className="discount">{discount}%</div>
-              </div>
-              <div className="actions">
-                <button onClick={() => addToCart(item)}>Add to Cart</button>
+                <h5>{amount}</h5>
               </div>
             </div>
           );
@@ -61,7 +69,7 @@ const ContextReducerDemoPage = () => {
 
       <h2>Items</h2>
       <div className="item-list-container">
-        {state.itemList.map((item: Item) => {
+        {state.list.map((item: Item) => {
           const { id, name, description, price, discount } = item;
 
           return (
